@@ -233,6 +233,11 @@ section {
   opacity: 1;
 }
 
+.hero-links a.hero-cta {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -529,5 +534,289 @@ footer {
 
   .skills-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Print / PDF CV: always white, laid out like a classic CV. */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  :root,
+  :root[data-theme] {
+    --bg: #ffffff;
+    --bg-card: #ffffff;
+    --text: #111111;
+    --text-muted: #444444;
+    --accent: #111111;
+    --border: #bbbbbb;
+    color-scheme: light;
+  }
+
+  html {
+    font-size: 9.5pt;
+  }
+
+  body {
+    line-height: 1.4;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  nav,
+  footer,
+  .hero-greeting,
+  .hero-location,
+  .hero-links,
+  .hero-stats,
+  .about-content h3,
+  .about-content h3:nth-of-type(2) ~ p {
+    display: none;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  section {
+    max-width: none;
+    padding: 0;
+    margin: 0 0 1.2rem;
+  }
+
+  #hero {
+    min-height: 0;
+    display: block;
+    padding: 0;
+  }
+
+  #hero h1 {
+    font-size: 2.6rem;
+    margin-bottom: 0.3rem;
+  }
+
+  #hero h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .print-contact {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .section-title {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.2rem;
+    margin-bottom: 0.6rem;
+    break-after: avoid;
+  }
+
+  .about-content p {
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.45;
+    margin-bottom: 0.4rem;
+  }
+
+  .about-content strong,
+  .timeline-item strong {
+    font-weight: inherit;
+    color: inherit;
+  }
+
+  /* Experience: company, then role on the left and dates on the right. */
+  .timeline {
+    gap: 0.8rem;
+  }
+
+  .timeline-item {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .timeline-header,
+  .timeline-role-block {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
+  }
+
+  .timeline-header {
+    margin-bottom: 0.2rem;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .timeline-header h3,
+  .timeline-company,
+  .timeline-role-block ul {
+    grid-column: 1 / -1;
+  }
+
+  .timeline-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .timeline-role {
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 0.1rem;
+  }
+
+  .timeline-date {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 0.1rem;
+    text-align: right;
+  }
+
+  /* Company-level date range (Lara AI): each role already has its own. */
+  .timeline-header h3 + .timeline-date {
+    display: none;
+  }
+
+  .timeline-company {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 0.1rem;
+  }
+
+  .timeline-role-block + .timeline-role-block {
+    margin-top: 0.4rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .timeline-role-block .timeline-date {
+    margin-bottom: 0;
+  }
+
+  .timeline-role-block ul {
+    margin-top: 0.2rem;
+  }
+
+  .timeline-item ul {
+    gap: 0.15rem;
+  }
+
+  .timeline-item li {
+    color: var(--text);
+    font-size: 1rem;
+    break-inside: avoid;
+  }
+
+  .timeline-item li::before {
+    top: 0.55em;
+  }
+
+  /* Skills: one bullet per category, "Category: a, b, c". */
+  .skills-grid {
+    display: block;
+  }
+
+  .skill-category {
+    position: relative;
+    padding: 0 0 0 1rem;
+    margin-bottom: 0.15rem;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .skill-category::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--text);
+  }
+
+  .skill-category h3 {
+    display: inline;
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .skill-category h3::after {
+    content: ": ";
+  }
+
+  .skill-tags {
+    display: inline;
+  }
+
+  .skill-tags span {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    font-size: 1rem;
+  }
+
+  /* The HTML whitespace between tags provides the space after the comma. */
+  .skill-tags span:not(:last-child)::after {
+    content: ",";
+  }
+
+  /* Education: title and school on the left, years on the right. */
+  .education-items {
+    gap: 0.4rem;
+  }
+
+  .education-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    break-inside: avoid;
+  }
+
+  .education-item h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .education-school {
+    grid-row: 2;
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .education-detail {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1rem;
+    text-align: right;
   }
 }
