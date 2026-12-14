@@ -53,7 +53,7 @@ The print styles in `style.css` control the PDF:
 Each page has, in its `<head>`, data that visitors do not see. Some of it repeats the page content, so keep it in sync:
 
 - **Title and description:** the `og:title` and `og:description` tags repeat `<title>` and `<meta name="description">`. If you change one, change the other.
-- **Structured data:** the `<script type="application/ld+json">` block has the job title, employer, education, skills and social links. Update it in both pages when these change (for example, a new job).
+- **Structured data:** the `<script type="application/ld+json">` block is a `ProfilePage` whose `mainEntity` is a `Person` with the job title, employer, education, skills and social links. Update it in both pages when these change (for example, a new job). After deploying, check it with the Google Rich Results Test (https://search.google.com/test/rich-results). It must detect one "Profile page" item with no errors.
 
 ## Updating the link preview images
 
