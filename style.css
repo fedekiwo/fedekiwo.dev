@@ -150,6 +150,37 @@ section {
   opacity: 1;
 }
 
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.stat {
+  padding: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
 /* About */
 .about-content h3 {
   font-size: 1rem;
@@ -216,6 +247,26 @@ section {
   color: var(--text-muted);
   font-size: 0.8125rem;
   margin-top: 0.25rem;
+}
+
+.timeline-company {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  margin-top: 0.5rem;
+}
+
+.timeline-item strong {
+  color: var(--text);
+}
+
+.timeline-role-block + .timeline-role-block {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.timeline-role-block .timeline-date {
+  margin-bottom: 0.75rem;
 }
 
 .timeline-item ul {
@@ -353,6 +404,15 @@ footer {
 
   .hero-links {
     flex-wrap: wrap;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 2rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
   }
 
   .nav-links {
