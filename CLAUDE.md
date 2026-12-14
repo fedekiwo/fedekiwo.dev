@@ -10,6 +10,10 @@ Personal site of Federico Kiwowicz. Static HTML and CSS with no build step. GitH
 - `theme.js`: light/dark theme switch.
 - `cv/`: CV PDFs. They are generated files. Do not edit them by hand.
 - `scripts/build-cv.sh`: builds the CV PDFs from the two pages.
+- `favicon.svg`: browser tab icon.
+- `assets/og-en.png`, `assets/og-es.png`, `apple-touch-icon.png`: link preview images and iPhone home screen icon. They are generated files. Do not edit them by hand.
+- `scripts/templates/`: HTML templates for the generated images.
+- `scripts/build-images.sh`: builds the images from the templates.
 
 ## Updating the content
 
@@ -42,6 +46,25 @@ The print styles in `style.css` control the PDF:
 - Only in the PDF: the contact line (`.print-contact`) in the hero. If the contact details change, update it in both pages.
 - Do not add the phone number. The PDFs are public.
 - If you add a new type of section or element, rebuild the PDFs and check how it prints.
+- The Languages section uses the Education classes (`education-items`, `education-item`), so it gets the same layout on screen and in the PDF.
+
+## Updating the head of the pages
+
+Each page has, in its `<head>`, data that visitors do not see. Some of it repeats the page content, so keep it in sync:
+
+- **Title and description:** the `og:title` and `og:description` tags repeat `<title>` and `<meta name="description">`. If you change one, change the other.
+- **Structured data:** the `<script type="application/ld+json">` block has the job title, employer, education, skills and social links. Update it in both pages when these change (for example, a new job).
+
+## Updating the link preview images
+
+The preview images show the name, the title and the four numbers from the hero. If any of these change:
+
+1. Edit `scripts/templates/og.html`. It has the English and Spanish text in `data-en` and `data-es` attributes.
+2. Run `./scripts/build-images.sh`.
+3. Open `assets/og-en.png` and `assets/og-es.png` and check that no text wraps or overflows.
+4. Commit the template and the new images together.
+
+Sites such as LinkedIn keep old previews in a cache. To refresh one after a change, use the LinkedIn Post Inspector (https://www.linkedin.com/post-inspector/).
 
 ## Spanish translation conventions
 
@@ -52,7 +75,7 @@ The print styles in `style.css` control the PDF:
 
 ## Requirements
 
-`scripts/build-cv.sh` uses Google Chrome on macOS by default. To use a different Chrome or Chromium binary, set `CHROME`:
+`scripts/build-cv.sh` and `scripts/build-images.sh` use Google Chrome on macOS by default. To use a different Chrome or Chromium binary, set `CHROME`:
 
 ```sh
 CHROME=/path/to/chrome ./scripts/build-cv.sh
