@@ -62,9 +62,41 @@ nav {
   letter-spacing: 0.05em;
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .nav-links {
   display: flex;
   gap: 1.5rem;
+}
+
+.lang-switch {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.lang-switch a {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.2s;
+}
+
+.lang-switch a:hover {
+  color: var(--text);
+  opacity: 1;
+}
+
+.lang-switch a[aria-current="page"] {
+  background: var(--accent-dim);
+  color: var(--accent);
 }
 
 .nav-links a {
@@ -415,7 +447,24 @@ footer {
     font-size: 1.5rem;
   }
 
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .nav-right {
+    display: contents;
+  }
+
   .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
     gap: 1rem;
   }
 
