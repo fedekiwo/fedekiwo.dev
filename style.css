@@ -76,10 +76,14 @@ nav {
   letter-spacing: 0.05em;
 }
 
+/* Section links sit on the left, next to the logo; controls on the right. */
 .nav-right {
+  flex: 1;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1.5rem;
+  margin-left: 2.5rem;
 }
 
 .nav-links {
